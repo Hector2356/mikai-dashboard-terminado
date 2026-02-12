@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { supabase } from '../services/supabase';
 import { analyticsService } from '../services/analyticsService';
 import type { DashboardStats, ArchivedReport } from '../types';
 
@@ -211,7 +212,10 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ onBack }) => {
           </div>
         </nav>
 
-        <div className="p-8 border-t border-white/5">
+        <div className="p-8 border-t border-white/5 space-y-4">
+          <button onClick={async () => { await supabase.auth.signOut(); }} className="flex items-center gap-3 text-red-500 hover:text-red-400 transition-colors text-xs font-bold uppercase tracking-widest">
+            <span className="material-symbols-outlined">logout</span> Cerrar Sesión
+          </button>
           <button onClick={onBack} className="flex items-center gap-3 text-slate-500 hover:text-white transition-colors text-xs font-bold uppercase tracking-widest">
             <span className="material-symbols-outlined">arrow_back</span> Salir del Panel
           </button>
